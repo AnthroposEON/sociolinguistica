@@ -9,8 +9,9 @@ import seaborn as sns
 # ==============================================================================
 # 1. DESCARGA Y LIMPIEZA (ELIMINANDO FILA DE METADATOS)
 # ==============================================================================
-sheet_id = '1SolBg2z0IhzAMxU68O2Ab2p3FhR-KfSE'
-export_url = f'https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=xlsx'
+# Aquí se pone el enlace del documento del drive.
+enlace_sheets_csv = st.secrets["MI_ENLACE_SECRETO"]
+
 df = pd.read_excel(export_url)
 df.columns = [c.strip().replace('\n', '') for c in df.columns]
 
